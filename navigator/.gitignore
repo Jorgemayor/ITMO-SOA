@@ -1,3 +1,5 @@
 target/
 
 .idea
+.output.txt
+plugin_details.txt

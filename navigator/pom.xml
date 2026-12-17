@@ -74,7 +74,7 @@
                         <httpPort>8080</httpPort>
                         <httpsPort>8181</httpsPort>
                         <adminPort>4848</adminPort>
-                        <openBrowser>false</openBrowser>
+                        <browser>NONE</browser>
                         <hotDeploy>false</hotDeploy>
                         <commandLineOptions>
                             <option>
