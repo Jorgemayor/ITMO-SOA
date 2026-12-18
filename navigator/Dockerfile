@@ -1,7 +1,5 @@
-FROM payara/server-full:6.2025.10-jdk17
+FROM eclipse-temurin:11-jre
 
-ENV JVM_ARGS="-Xmx512m -XX:MaxRAMPercentage=75.0 -Xss256k"
-ENV _JAVA_OPTIONS="-Xss256k"
+COPY target/navigator-1.0.jar /app.jar
 
-COPY post-boot-commands.asadmin $CONFIG_DIR
-COPY target/navigator-1.0.war $DEPLOY_DIR
+ENTRYPOINT ["java", "-jar", "/app.jar"]

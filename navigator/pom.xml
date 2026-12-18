@@ -2,27 +2,29 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>2.3.12.RELEASE</version>
+        <relativePath/>
+    </parent>
+
     <groupId>soa</groupId>
     <artifactId>navigator</artifactId>
     <version>1.0</version>
-    <packaging>war</packaging>
-
-    <name>navigator</name>
+    <packaging>jar</packaging>
 
     <properties>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <maven.compiler.release>17</maven.compiler.release>
-        <jakartaee-api.version>10.0.0</jakartaee-api.version>
-        <payara.version>6.2025.10</payara.version>
-        <payara.home>payara6</payara.home>
+        <java.version>11</java.version>
+        <spring-cloud.version>Hoxton.SR12</spring-cloud.version>
     </properties>
-    
+
     <dependencyManagement>
         <dependencies>
             <dependency>
-                <groupId>fish.payara.api</groupId>
-                <artifactId>payara-bom</artifactId>
-                <version>${payara.version}</version>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-dependencies</artifactId>
+                <version>${spring-cloud.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
@@ -31,146 +33,34 @@
 
     <dependencies>
         <dependency>
-            <groupId>jakarta.platform</groupId>
-            <artifactId>jakarta.jakartaee-api</artifactId>
-                    <scope>provided</scope>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
         <dependency>
-            <groupId>org.eclipse.microprofile</groupId>
-            <artifactId>microprofile</artifactId>
-            <scope>provided</scope>
-            <type>pom</type>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-config</artifactId>
         </dependency>
         <dependency>
-            <groupId>fish.payara.api</groupId>
-            <artifactId>payara-api</artifactId>
-            <scope>provided</scope>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
         </dependency>
     </dependencies>
 
     <build>
         <plugins>
             <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.13.0</version>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-war-plugin</artifactId>
-                <version>3.4.0</version>
-                <configuration>
-                    <failOnMissingWebXml>false</failOnMissingWebXml>
-                </configuration>
-            </plugin>
-
-            <plugin>
-                    <groupId>fish.payara.maven.plugins</groupId>
-                    <artifactId>payara-server-maven-plugin</artifactId>
-                    <version>1.0.0-Alpha3</version>
-                    <configuration>
-                        <payaraServerVersion>${payara.version}</payaraServerVersion>
-                        <useJavaHome>true</useJavaHome>
-                        <httpPort>8080</httpPort>
-                        <httpsPort>8181</httpsPort>
-                        <adminPort>4848</adminPort>
-                        <browser>NONE</browser>
-                        <hotDeploy>false</hotDeploy>
-                        <commandLineOptions>
-                            <option>
-                                <key>--systemproperties</key>
-                                <value>JMS_PROVIDER_PORT=7677:java.util.logging.config.file=logging.properties</value>
-                            </option>
-                        </commandLineOptions>
-                        <javaCommandLineOptions>
-                            <option>
-                                <key>-DJMS_PROVIDER_PORT=7677</key>
-                            </option>
-                            <option>
-                                <key>-Dwdm.os=Linux</key>
-                            </option>
-                            <option>
-                                <key>-Dwdm.arch=X64</key>
-                            </option>
-                            <option>
-                                <key>-Xmx512m</key>
-                            </option>
-                            <option>
-                                <key>-Xss256k</key>
-                            </option>
-                            <option>
-                                <key>-XX:ParallelGCThreads=2</key>
-                            </option>
-                            <option>
-                                <key>-XX:ConcGCThreads=1</key>
-                            </option>
-                            <option>
-                                <key>-D_JAVA_OPTIONS=-Xss256k</key>
-                            </option>
-                        </javaCommandLineOptions>
-                    </configuration>
-                    <dependencies>
-                        <!-- Override commons-io version to fix NoSuchMethodError -->
-                        <dependency>
-                            <groupId>commons-io</groupId>
-                            <artifactId>commons-io</artifactId>
-                            <version>2.16.1</version>
-                        </dependency>
-                    </dependencies>
-            </plugin>
-            <plugin>
-                <groupId>io.fabric8</groupId>
-                <artifactId>docker-maven-plugin</artifactId>
-                <version>0.44.0</version>
-                <executions>
-                    <execution>
-                        <id>build-image</id>
-                        <phase>package</phase>
-                        <goals>
-                            <goal>build</goal>
-                        </goals>
-                    </execution>
-                </executions>
-                <configuration>
-                    <images>
-                        <image>
-                            <name>${project.artifactId}:${project.version}</name>
-                        </image>
-                    </images>
-                </configuration>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
             </plugin>
         </plugins>
     </build>
-    
-    <repositories>
-        <repository>
-            <id>payara-nexus-artifacts</id>
-            <url>https://nexus.dev.payara.fish/repository/payara-artifacts</url>
-            <releases>
-                <enabled>true</enabled>
-            </releases>
-            <snapshots>
-                <enabled>false</enabled>
-            </snapshots>
-        </repository>
-    </repositories>
-    
-    <pluginRepositories>
-        <pluginRepository>
-            <id>payara-nexus-artifacts</id>
-            <url>https://nexus.dev.payara.fish/repository/payara-artifacts</url>
-            <releases>
-                <enabled>true</enabled>
-            </releases>
-            <snapshots>
-                <enabled>false</enabled>
-            </snapshots>
-        </pluginRepository>
-    </pluginRepositories>
-    
-    
-    <profiles>
-    </profiles>
-
-
 </project>

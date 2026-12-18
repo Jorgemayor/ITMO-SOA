@@ -1,0 +1,45 @@
+services:
+  config-server:
+    build:
+      context: ./config-server
+    ports:
+      - "8888:8888"
+    restart: on-failure
+
+  eureka-server:
+    build:
+      context: ./eureka-server
+    environment:
+      CONFIG_SERVER_URI: http://config-server:8888
+    depends_on:
+      - config-server
+    ports:
+      - "8761:8761"
+    restart: on-failure
+
+  navigator-service:
+    build:
+      context: .
+    environment:
+      CONFIG_SERVER_URI: http://config-server:8888
+      EUREKA_SERVER_URL: http://eureka-server:8761/eureka/
+    depends_on:
+      - config-server
+      - eureka-server
+    expose:
+      - "8081"
+    restart: on-failure
+
+  gateway:
+    build:
+      context: ./api-gateway
+    environment:
+      CONFIG_SERVER_URI: http://config-server:8888
+      EUREKA_SERVER_URL: http://eureka-server:8761/eureka/
+    depends_on:
+      - config-server
+      - eureka-server
+      - navigator-service
+    ports:
+      - "8080:8080"
+    restart: on-failure

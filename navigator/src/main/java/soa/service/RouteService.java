@@ -4,7 +4,7 @@ import soa.model.Route;
 import soa.model.Coordinates;
 import soa.model.LocationFrom;
 import soa.model.LocationTo;
-import jakarta.enterprise.context.ApplicationScoped;
+import org.springframework.stereotype.Service;
 import java.time.LocalDate;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
@@ -17,7 +17,7 @@ import java.util.regex.Matcher;
 /**
  * Service class for managing routes with advanced filtering, sorting, and pagination.
  */
-@ApplicationScoped
+@Service
 public class RouteService {
     
     private final Map<Long, Route> routes = new ConcurrentHashMap<>();
