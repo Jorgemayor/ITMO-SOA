@@ -1,0 +1,35 @@
+services:
+  second-service-a:
+    build:
+      context: .
+    environment:
+      SERVER_PORT: 8081
+      NAVIGATOR_API_BASE_URL: ${NAVIGATOR_API_BASE_URL:-http://host.docker.internal:8080/api/v1}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    expose:
+      - "8081"
+    restart: unless-stopped
+
+  second-service-b:
+    build:
+      context: .
+    environment:
+      SERVER_PORT: 8081
+      NAVIGATOR_API_BASE_URL: ${NAVIGATOR_API_BASE_URL:-http://host.docker.internal:8080/api/v1}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    expose:
+      - "8081"
+    restart: unless-stopped
+
+  haproxy:
+    image: haproxy:2.9-alpine
+    ports:
+      - "8082:80"
+    volumes:
+      - ./haproxy/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    depends_on:
+      - second-service-a
+      - second-service-b
+    restart: unless-stopped
