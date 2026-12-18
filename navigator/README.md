@@ -58,6 +58,14 @@ Build the four executable JARs, then start the services:
 docker compose up --build
 ```
 
+or 
+
+```bash
+docker compose up --build --scale navigator-service=2
+```
+
+for multiple instances
+
 Open the Eureka dashboard at <http://localhost:8761> and send API requests through
 the gateway at <http://localhost:8080>.
 

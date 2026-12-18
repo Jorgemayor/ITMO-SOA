@@ -1,7 +1,7 @@
 import type { Route, RouteRequest, RouteResponse } from "@/types";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "https://172.20.0.3/api/v1";
-const SECOND_SERVICE_URL = process.env.NEXT_PUBLIC_SECOND_SERVICE_URL || "http://localhost:8081/navigator";
+const SECOND_SERVICE_URL = process.env.NEXT_PUBLIC_SECOND_SERVICE_URL || "http://localhost:8082/navigator";
 
 const handleResponse = async (response: Response) => {
   if (response.status === 204) {
